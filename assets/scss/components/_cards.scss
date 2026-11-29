@@ -12,7 +12,7 @@
 .images-container {
     @include m.grid(repeat(auto-fit, minmax(min(100%, 300px), 1fr)),
         auto,
-        20px);
+        60px);
 
     width: 100%;
     margin-top: 2vh;
