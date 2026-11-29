@@ -16,7 +16,9 @@ package.json
 .vscode/
 .idea/
 *.swp
+.vercel/
 
 # Logs y temporales
 *.log
 *.tmp
+.vercel
