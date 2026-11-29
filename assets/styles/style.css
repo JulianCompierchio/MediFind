@@ -18,13 +18,13 @@
 }
 @keyframes fondo-footer {
   0% {
-    background-position: 0% 50%;
+    transform: translateX(0);
   }
   50% {
-    background-position: 100% 50%;
+    transform: translateX(-66.666667%);
   }
   100% {
-    background-position: 0% 50%;
+    transform: translateX(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -77,14 +77,12 @@ body .main {
   gap: 0;
   flex: 1;
 }
-body .main p,
-body .main figure {
-  margin: 0;
+body a {
+  transition: transform 0.5s ease-out;
 }
 body a:hover {
   color: #003c80;
   transform: scale(1.05);
-  transition: transform 0.5s ease-out;
 }
 body a:focus {
   color: #003c80;
@@ -178,10 +176,23 @@ body a:focus {
   margin-top: auto;
   padding: 0.5rem 1rem;
   gap: 1rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300%;
+  height: 100%;
+  z-index: -1;
   background: linear-gradient(90deg, #ecf3f7, #83b3e9, #ecf3f7);
-  background-size: 300% 300%;
-  color: #003c80;
   animation: fondo-footer 5s ease-in-out infinite;
+}
+.footer {
+  color: #003c80;
 }
 .footer .footer-icon-container {
   display: flex;
@@ -207,7 +218,7 @@ body a:focus {
   flex-shrink: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .footer {
+  .footer::before {
     animation: none;
   }
 }
@@ -242,10 +253,10 @@ body a:focus {
   max-width: 100%;
   object-fit: cover;
   border-radius: 20px;
+  transition: transform 0.5s ease-in-out;
 }
 .trending-carousel-container .carousel-image:hover {
   transform: scale(1.05);
-  transition: transform 0.5s ease-in-out;
 }
 .trending-carousel-container .carousel-text-dark,
 .trending-carousel-container .carousel-text-bright {
@@ -328,11 +339,13 @@ body a:focus {
   height: auto;
   min-height: 12vh;
 }
-.contact-main .contact-item figcaption {
+.contact-main .contact-item p {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
   word-break: normal;
+  margin: 0;
+  text-align: center;
 }
 .contact-main .contact-item .contact-icon {
   height: 8vh;
@@ -359,7 +372,7 @@ body a:focus {
   .contact-main .contact-item .contact-icon {
     height: 10vh;
   }
-  .contact-main .contact-item figcaption {
+  .contact-main .contact-item p {
     font-size: 1.1rem;
   }
 }
@@ -382,6 +395,13 @@ body a:focus {
     font-size: 1.1rem;
   }
 }
+.image-text, .image {
+  transition: transform 0.5s ease-in-out;
+}
+.image-text:hover, .image:hover {
+  transform: scale(1.05);
+}
+
 .images-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -406,11 +426,6 @@ body a:focus {
   object-fit: cover;
   border-radius: 20px;
 }
-.image:hover {
-  transform: scale(1.05);
-  transition: transform 0.5s ease-in-out;
-  overflow: hidden;
-}
 
 .image-text {
   display: flex;
@@ -428,8 +443,8 @@ body a:focus {
   color: #003c80;
   border-radius: 20px;
   text-align: center;
-  margin: 0 0 4vh;
   font-size: 0.8rem;
+  margin: 0 0 4vh;
 }
 .image-text h3 {
   font-size: 0.9rem;
@@ -437,11 +452,6 @@ body a:focus {
   line-height: normal;
   margin: 0;
   color: inherit;
-}
-.image-text:hover {
-  transform: scale(1.05);
-  transition: transform 0.5s ease-in-out;
-  overflow: hidden;
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {

@@ -15,18 +15,14 @@ body {
     .main {
         @include m.flex(column, nowrap, center, center, 0);
         flex: 1;
-
-        p,
-        figure {
-            margin: 0;
-        }
     }
 
     a {
+        transition: transform 0.5s ease-out;
+
         &:hover {
             color: v.$secondary-color;
             transform: scale(1.05);
-            transition: transform 0.5s ease-out;
         }
 
         &:focus {

@@ -1,6 +1,14 @@
 @use '../utilities/variables' as v;
 @use '../utilities/mixin' as m;
 
+%hover-scale {
+    transition: transform 0.5s ease-in-out;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
 .images-container {
     @include m.grid(repeat(auto-fit, minmax(min(100%, 300px), 1fr)),
         auto,
@@ -21,19 +29,17 @@
 }
 
 .image {
+    @extend %hover-scale;
+
     width: 30vh;
     height: 30vh;
     object-fit: cover;
     border-radius: v.$border-radius;
-
-    &:hover {
-        transform: scale(1.05);
-        transition: transform 0.5s ease-in-out;
-        overflow: hidden;
-    }
 }
 
 .image-text {
+    @extend %hover-scale;
+
     @include m.flex(column, nowrap, center, center, 0);
 
     grid-area: image-text;
@@ -45,8 +51,8 @@
     color: v.$secondary-color;
     border-radius: v.$border-radius;
     text-align: center;
-    margin: 0 0 4vh;
     font-size: 0.8rem;
+    margin: 0 0 4vh;
 
     h3 {
         font-size: 0.9rem;
@@ -54,12 +60,6 @@
         line-height: normal;
         margin: 0;
         color: inherit;
-    }
-
-    &:hover {
-        transform: scale(1.05);
-        transition: transform 0.5s ease-in-out;
-        overflow: hidden;
     }
 }
 

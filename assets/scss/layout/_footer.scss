@@ -12,14 +12,28 @@
     padding: 0.5rem 1rem;
     gap: 1rem;
 
-    background: linear-gradient(90deg,
-            v.$tertiary-color,
-            v.$primary-color,
-            v.$tertiary-color );
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
 
-    background-size: 300% 300%;
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 300%;
+        height: 100%;
+        z-index: -1;
+
+        background: linear-gradient(90deg,
+                v.$tertiary-color,
+                v.$primary-color,
+                v.$tertiary-color );
+
+        animation: fondo-footer 5s ease-in-out infinite;
+    }
+
     color: v.$secondary-color;
-    animation: fondo-footer 5s ease-in-out infinite;
 
     .footer-icon-container {
         @include m.flex(row, nowrap, center, center, 0.5rem);
@@ -44,6 +58,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        animation: none;
+        &::before {
+            animation: none;
+        }
     }
 }
